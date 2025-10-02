@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager with Progress Tracker
+</title>
+  <style>
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #2b2e4a 0%, #512da8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(44,62,80,0.15);
+  width: 400px;
+  padding: 32px 28px 24px 28px;
+}
+h1 {
+  font-size: 1.6rem;
+  color: #222a54;
+  margin-bottom: 20px;
+}
+.input-row {
+  display: flex;
+  background: #f3f3f3;
+  border-radius: 30px;
+  padding: 6px 8px 6px 18px;
+  margin-bottom: 20px;
+}
+input[type="text"] {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+  padding: 10px 0;
+}
+.add-btn {
+  background: linear-gradient(90deg, #ff512f 0%, #f09819 100%);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 10px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1rem;
+}
+li:last-child { border-bottom: none; }
+.checkbox {
+  width: 20px; height: 20px;
+  border: 2px solid #bbb;
+  border-radius: 50%;
+  margin-right: 14px;
+  cursor: pointer;
+  display: inline-block;
+}
+li.completed .checkbox {
+  border-color: #ff512f;
+  background: linear-gradient(90deg, #ff512f 0%, #f09819 100%);
+}
+li.completed span { text-decoration: line-through; color: #aaa; }
+.delete-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.2rem;
+  margin-left: 14px;
+  cursor: pointer;
+}
+.delete-btn:hover { color: #ff512f; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager with Progress Tracker
+ </h1>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add your task">
+      <button class="add-btn" onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+  <script>
+const taskList = document.getElementById('taskList');
+const input = document.getElementById('taskInput');
+
+function addTask() {
+  const task = input.value.trim();
+  if (!task) return input.focus();
+  const li = document.createElement('li');
+
+  const checkbox = document.createElement('span');
+  checkbox.className = 'checkbox';
+  checkbox.onclick = () => li.classList.toggle('completed');
+
+  const span = document.createElement('span');
+  span.textContent = task;
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'delete-btn';
+  delBtn.innerHTML = '&times;';
+  delBtn.onclick = e => { e.stopPropagation(); li.remove(); };
+
+  li.appendChild(checkbox);
+  li.appendChild(span);
+  li.appendChild(delBtn);
+  taskList.appendChild(li);
+  input.value = '';
+  input.focus();
+}
+
+input.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+// Example tasks
+['Create a JavaScript project', 'Upload it online', 'Add project link in the resume'].forEach(t => {
+  input.value = t; addTask();
+});
+input.value = '';
+  </script>
+</body>
+</html>
